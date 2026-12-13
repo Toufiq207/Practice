@@ -12,12 +12,16 @@ import Pageicotwo from '../assets/pageicontwo.png'
 
 const Shop = () => {
 
+  // Current Page State
   const [currentPage, setCurrentPage] = useState(1)
 
-  // Pagination Settings
-  const itemsPerPage = 12
+  // Products Per Page State
+  const [itemsPerPage, setItemsPerPage] = useState(12)
+
+  // Total Pages
   const totalPages = Math.ceil(data.length / itemsPerPage)
 
+  // Product Index
   const lastIndex = currentPage * itemsPerPage
   const firstIndex = lastIndex - itemsPerPage
 
@@ -29,6 +33,12 @@ const Shop = () => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page)
     }
+  }
+
+  // Show Products Change Function
+  const handleShowChange = (e) => {
+    setItemsPerPage(Number(e.target.value))
+    setCurrentPage(1)
   }
 
   return (
@@ -63,25 +73,34 @@ const Shop = () => {
                 />
               </Flex>
 
-              {/* Sorting Options */}
+              {/* Sorting and Show Options */}
               <Flex className="flex-wrap gap-4">
 
+                {/* Sort By */}
                 <Flex className="items-center gap-x-[14px]">
                   <p>Sort by:</p>
-                  <select className="border border-primary py-2 px-5 outline-none">
-                    <option>Red</option>
-                    <option>Blue</option>
-                    <option>Green</option>
+
+                  <select className="border border-primary py-2 px-5 outline-none cursor-pointer">
+                    <option value="default">Default</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
                   </select>
                 </Flex>
 
+                {/* Show Products */}
                 <Flex className="items-center gap-x-[14px]">
                   <p>Show:</p>
-                  <select className="border border-primary py-2 px-5 outline-none">
-                    <option>6</option>
-                    <option>12</option>
-                    <option>24</option>
-                    <option>36</option>
+
+                  <select
+                    value={itemsPerPage}
+                    onChange={handleShowChange}
+                    className="border border-primary py-2 px-5 outline-none cursor-pointer"
+                  >
+                    <option value={6}>6</option>
+                    <option value={12}>12</option>
+                    <option value={24}>24</option>
+                    <option value={36}>36</option>
                   </select>
                 </Flex>
 
@@ -135,7 +154,7 @@ const Shop = () => {
                 {/* Next */}
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
+                  disabled={currentPage === totalPages || totalPages === 0}
                   className="px-4 py-2 border border-primary rounded disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black hover:text-white transition"
                 >
                   Next
