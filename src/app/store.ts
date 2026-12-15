@@ -1,11 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import  counterSlice  from '../features/counter/counterSlice'
 import  breadcumSlice  from '../features/breadcum/breadcumSlice'
+import catagorySlice from '../features/catagory/catagorySlice'
+
 
 export const store = configureStore({
   reducer: {
     counter:counterSlice,
-    bread:breadcumSlice
+    bread:breadcumSlice,
+    catagory:catagorySlice
   }
 })
 

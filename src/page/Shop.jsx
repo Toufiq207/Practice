@@ -9,11 +9,19 @@ import Image from '../component/Image'
 
 import Pageiconone from '../assets/pageiconone.png'
 import Pageicotwo from '../assets/pageicontwo.png'
+import Catagory from '../component/Catagory'
+import { FaMinus, FaPlus } from 'react-icons/fa6'
+import { useDispatch, useSelector } from 'react-redux'
+import SubCatagory from '../component/SubCatagory'
+
 
 const Shop = () => {
-
+  
+  // const [catagory, setCatagory] = useState(false)
+  const catagory=useSelector((state)=>state.catagory.value)
   // Current Page State
   const [currentPage, setCurrentPage] = useState(1)
+ 
 
   // Products Per Page State
   const [itemsPerPage, setItemsPerPage] = useState(12)
@@ -40,7 +48,9 @@ const Shop = () => {
     setItemsPerPage(Number(e.target.value))
     setCurrentPage(1)
   }
+  
 
+   
   return (
     <section className="py-10">
       <Container>
@@ -50,8 +60,49 @@ const Shop = () => {
         <Flex className="flex-wrap">
 
           {/* Sidebar */}
-          <div className="w-full md:w-3/12">
-            Shop by Category
+          <div className="w-full md:w-3/12 pr-10">
+           <h5 className="text-xl text-secondary font-bold font-dm pb-[15px]"> Shop by Category</h5>
+          
+          
+
+
+
+         
+         <Catagory text="Phone" type="true"/>
+        
+        
+                  {   catagory &&
+           <>
+          <SubCatagory text="Realme"/>
+          <SubCatagory text="Huwai"/>
+          <SubCatagory text="Appo"/>
+        
+           </>
+         }
+         <Catagory text="Laptop" type="false"/>
+        
+        
+                  {   catagory &&
+           <>
+          <SubCatagory text="Doel"/>
+          <SubCatagory text="Hp"/>
+          <SubCatagory text="Dell"/>
+        
+           </>
+         }
+          
+         <Catagory text="Watch" type="true"/>
+        
+        
+                  {   catagory &&
+           <>
+          <SubCatagory text="Doel"/>
+          <SubCatagory text="Hp"/>
+          <SubCatagory text="Dell"/>
+        
+           </>
+         }
+          
           </div>
 
           {/* Product Section */}
