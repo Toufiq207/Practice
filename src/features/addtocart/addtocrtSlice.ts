@@ -35,6 +35,32 @@ const alldata= state.value.find((item)=>item.name===action.payload.name)
         state.value.push({...action.payload,quantity:1})
       }
     },
+    incrementQuantity: (state, action: PayloadAction<Product>) => {
+       
+       state.value.map((item)=>{
+        if(item.name===action.payload.name){
+          item.quantity+=1
+        }
+    
+       
+       })
+       
+
+    },
+    decrementQuantity: (state, action: PayloadAction<Product>) => {
+       
+       state.value.map((item)=>{
+        if(item.name===action.payload.name){
+         if(item.quantity>1){
+           item.quantity-=1
+         }
+        }
+    
+       
+       })
+       
+
+    },
     // decrement: state => {
     //   state.value -= 1
     // },
@@ -46,7 +72,7 @@ const alldata= state.value.find((item)=>item.name===action.payload.name)
 })
 
 // Action creators are generated for each case reducer function
-export const { addtocrtFunction } = addtocrtSlice.actions
+export const { addtocrtFunction,  incrementQuantity, decrementQuantity } = addtocrtSlice.actions
 
 // Other code such as selectors can use the imported `RootState` type
 export const selectCount = (state: RootState) => state.addtocrt.value
