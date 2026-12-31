@@ -61,6 +61,19 @@ const alldata= state.value.find((item)=>item.name===action.payload.name)
        
 
     },
+    removeItem: (state, action: PayloadAction<Product>) => {
+       
+       state.value.map((item,index)=>{
+        if(item.name===action.payload.name){
+       state.value.splice(index,1)
+       
+        }
+    
+       
+       })
+       
+
+    },
     // decrement: state => {
     //   state.value -= 1
     // },
@@ -72,7 +85,7 @@ const alldata= state.value.find((item)=>item.name===action.payload.name)
 })
 
 // Action creators are generated for each case reducer function
-export const { addtocrtFunction,  incrementQuantity, decrementQuantity } = addtocrtSlice.actions
+export const { addtocrtFunction,  incrementQuantity, decrementQuantity,removeItem } = addtocrtSlice.actions
 
 // Other code such as selectors can use the imported `RootState` type
 export const selectCount = (state: RootState) => state.addtocrt.value
